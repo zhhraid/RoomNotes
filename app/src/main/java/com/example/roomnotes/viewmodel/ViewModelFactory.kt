@@ -2,7 +2,9 @@ package com.example.roomnotes.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-class NoteViewModelFactory(private val repo: NoteRepository) :
+import com.example.roomnotes.data.NoteRepository
+
+class ViewModelFactory(private val repo: NoteRepository) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(NoteViewModel::class.java)) {

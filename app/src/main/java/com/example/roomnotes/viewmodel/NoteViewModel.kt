@@ -6,6 +6,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.example.roomnotes.data.Note
+import com.example.roomnotes.data.NoteRepository
+
 class NoteViewModel(private val repo: NoteRepository) : ViewModel() {
     val notes: StateFlow<List<Note>> =
         repo.getAllNotes().stateIn(viewModelScope,
